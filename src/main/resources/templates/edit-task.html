@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Task</title>
+    <link rel="stylesheet" th:href="@{/style.css}" />
+    <style>
+        body {
+            background-color: #f0f4f8;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333333;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .button, button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            margin: 5px;
+        }
+
+        .button:hover, button:hover {
+            background-color: #0056b3;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px; /* space between buttons */
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>Edit Task</h2>
+    <form th:action="@{/tasks/edit/{id}(id=${task.id})}" method="post" th:object="${task}">
+        <input type="text" th:field="*{description}" placeholder="Task description" required/><br/>
+        <div class="button-container">
+            <button type="submit">Update</button>
+            <a th:href="@{/tasks}" class="button">Back to Tasks</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

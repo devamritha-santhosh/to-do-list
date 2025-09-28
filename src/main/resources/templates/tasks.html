@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Tasks</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px;
+            margin: 0;
+        }
+
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 450px;
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .add-btn {
+            background: #28a745;
+            color: #fff;
+        }
+        .add-btn:hover {
+            background: #218838;
+        }
+
+        .logout-btn {
+            background: #6c757d;
+            color: #fff;
+        }
+        .logout-btn:hover {
+            background: #5a6268;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: #f9f9f9;
+        }
+
+        .task-desc {
+            font-size: 15px;
+            color: #444;
+        }
+
+        .task-buttons a {
+            margin-left: 10px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            color: #fff;
+        }
+
+        .edit {
+            background: #007bff;
+        }
+
+        .edit:hover {
+            background: #0056b3;
+        }
+
+        .danger {
+            background: #dc3545;
+        }
+
+        .danger:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>Your Tasks</h2>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+        <a th:href="@{/tasks/add}" class="btn add-btn">+ Add Task</a>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn logout-btn">Logout</button>
+        </form>
+    </div>
+
+    <!-- Task List -->
+    <ul>
+        <li th:each="task : ${tasks}">
+            <span class="task-desc" th:text="${task.description}"></span>
+            <div class="task-buttons">
+                <a th:href="@{/tasks/edit/{id}(id=${task.id})}" class="edit">Edit</a>
+                <a th:href="@{/tasks/delete/{id}(id=${task.id})}" class="danger">Delete</a>
+            </div>
+        </li>
+    </ul>
+</div>
+</body>
+</html>
